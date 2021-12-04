@@ -1,0 +1,14 @@
+“kurtz” (bald version)
+
+This “kurtz” character is outfitted in his Class ‘A’ uniform and has his rank of colonel (small eagle) on his shoulders boards.  Officers would have the rank at this area and also on the beret flash in most standard authorized cases.  Our kurtz guy has the un-authorized flash with deaths head so that rule does not apply in the beret case.  This was not un-common in Vietnam, as so much un-authorized stuff was produced by the local camp tailors at the request of local command or local individuals.  The cost for an “in-country” patch was .25 U.S. cents and up.  Very cheap! 
+
+Be careful not to mix the “insignia” texture map with other maps as each one has a different name tag as well as the elimination of the officer rank for the enlisted men (this also goes for the uniforms as well).  The enlisted men wore the rank on the sleeve and not on the shoulder boards or beret.  The enlisted men always wore the ‘SF’crest on the beret and rank on the sleeves.  Of course when the illegal insignia was worn this rule did not matter for the beret or other.
+
+I will keep all the proper models in each of the individually named folders.  Pleas copy everything before working on.  I have not re named the individual textures in each folder.  That will have to be done as to not over write the many textures that are different but have the same name.  I will let you do it as if I did you would probably do it again anyway as to shorted them up or whatever else you would need to do for your qc file.  This also buys me time and is less confusing when I have so much to do and not much time to do it in.
+
+I have tweaked some facial geometry in order to change expressions on some of the faces.  So a duplicate “face3noears” texture map may appear in a directory with a different looking character face on the finished model.  The trick actually works pretty nice and saves time.  
+
+Every thing is in 8bit at the moment and really should stay that way as to not degrade the quality of the texture map.  If you need a 24bit map let me know and I will send it to you. 
+
+Cheers,
+‘C’

@@ -1,0 +1,1 @@
+I made a separate chain that can be slipped onto the main bar. My thought was to have this float rapidly as to  simulate the chain movement. In the real world the chain spins at such a high rpm that you can not see the teeth, but only a shiny reflective blur with lots of kick each time the saw is throttled up. 
