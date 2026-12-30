@@ -362,7 +362,7 @@ public:
 	BOOL m_fSquadCmdAcknowledged; // Have I replied yet?
 	float m_painTime;			// Last time I was hit
 	float m_flPlayerDamage;		// How much pain has the player inflicted on me?
-	char m_szSpeechLabel[3];	// The first three letters of his speech groups in sentences.txt
+	char m_szSpeechLabel[4];	// The first three letters of his speech groups in sentences.txt
 	float m_flNextAttack1Check;	// Time when we can next check if it's okay to use attack1 (shoot, usually)
 	BOOL m_LastAttack1Check;	// Result of last check
 	float m_flNextAttack2Check; // Time when we can next check if it's okay to use attack2 (grenade, usually)

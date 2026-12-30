@@ -40,7 +40,7 @@ TYPEDESCRIPTION	CHuman::m_SaveData[] =
 	DEFINE_FIELD( CHuman, m_fSquadCmdAcknowledged, FIELD_BOOLEAN ),
 	DEFINE_FIELD( CHuman, m_painTime, FIELD_TIME ),
 	DEFINE_FIELD( CHuman, m_flPlayerDamage, FIELD_FLOAT ),
-	DEFINE_FIELD( CHuman, m_szSpeechLabel, FIELD_STRING ),
+	DEFINE_ARRAY( CHuman, m_szSpeechLabel, FIELD_CHARACTER, 4 ),
 	DEFINE_FIELD( CHuman, m_flNextAttack1Check, FIELD_TIME ),
 	DEFINE_FIELD( CHuman, m_LastAttack1Check, FIELD_BOOLEAN ),
 	DEFINE_FIELD( CHuman, m_flNextAttack2Check, FIELD_TIME ),
