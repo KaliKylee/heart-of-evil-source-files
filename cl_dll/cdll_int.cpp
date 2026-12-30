@@ -19,6 +19,7 @@
 //
 
 #include "hud.h"
+#include "hoe_log.h"
 #include "cl_util.h"
 #include "netadr.h"
 #include "vgui_SchemeManager.h"
@@ -151,6 +152,7 @@ bool IsXashFWGS()
 
 int DLLEXPORT Initialize( cl_enginefunc_t *pEnginefuncs, int iVersion )
 {
+	HOE_Log( "client Initialize v%d", iVersion );
 	gEngfuncs = *pEnginefuncs;
 
 	//!!! mwh UNDONE We need to think about our versioning strategy. Do we want to try to be compatible
@@ -180,6 +182,7 @@ so the HUD can reinitialize itself.
 
 int DLLEXPORT HUD_VidInit( void )
 {
+	HOE_Log( "client HUD_VidInit" );
 	gHUD.VidInit();
 
 	VGui_Startup();

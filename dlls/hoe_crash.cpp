@@ -307,7 +307,15 @@ namespace
 			close( fd );
 
 		if( sig > 0 && sig < 32 )
-			sigaction( sig, &g_old[sig], NULL );
+		{
+			struct sigaction old = g_old[sig];
+			sigaction( sig, &old, NULL );
+
+			if( ( old.sa_flags & SA_SIGINFO ) && old.sa_sigaction )
+				old.sa_sigaction( sig, si, ucv );
+			else if( old.sa_handler != SIG_DFL && old.sa_handler != SIG_IGN && old.sa_handler )
+				old.sa_handler( sig );
+		}
 	}
 
 	__attribute__(( constructor )) void InstallCrashHandler()

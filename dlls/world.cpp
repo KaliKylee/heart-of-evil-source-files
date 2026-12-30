@@ -20,6 +20,7 @@
 
 */
 
+#include "hoe_log.h"
 #include "extdll.h"
 #include "util.h"
 #include "cbase.h"
@@ -484,6 +485,7 @@ void CWorld :: Spawn( void )
 
 void CWorld :: Precache( void )
 {
+	HOE_Log( "CWorld::Precache begin" );
 	g_pLastSpawn = NULL;
 	
 #if 1

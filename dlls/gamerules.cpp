@@ -16,6 +16,7 @@
 // GameRules.cpp
 //=========================================================
 
+#include "hoe_log.h"
 #include	"extdll.h"
 #include	"util.h"
 #include	"cbase.h"
@@ -366,8 +367,10 @@ void CGameRules::RefreshSkillData ( void )
 
 CGameRules *InstallGameRules( void )
 {
+	HOE_Log( "InstallGameRules: exec game.cfg" );
 	SERVER_COMMAND( "exec game.cfg\n" );
 	SERVER_EXECUTE( );
+	HOE_Log( "InstallGameRules: exec done, deathmatch=%d", (int)gpGlobals->deathmatch );
 
 	if ( !gpGlobals->deathmatch )
 	{

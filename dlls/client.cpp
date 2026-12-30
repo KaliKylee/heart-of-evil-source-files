@@ -79,7 +79,8 @@ called when a player connects to a server
 ============
 */
 BOOL ClientConnect( edict_t *pEntity, const char *pszName, const char *pszAddress, char szRejectReason[ 128 ]  )
-{	
+{
+	HOE_Log( "ClientConnect" );	
 	return g_pGameRules->ClientConnected( pEntity, pszName, pszAddress, szRejectReason );
 
 // a client connecting during an intermission can cause problems
@@ -187,6 +188,7 @@ called each time a player is spawned
 */
 void ClientPutInServer( edict_t *pEntity )
 {
+	HOE_Log( "ClientPutInServer" );
 	CBasePlayer *pPlayer;
 
 	entvars_t *pev = &pEntity->v;

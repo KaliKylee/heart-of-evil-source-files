@@ -127,7 +127,7 @@ int DispatchSpawn( edict_t *pent )
 {
 	CBaseEntity *pEntity = (CBaseEntity *)GET_PRIVATE(pent);
 
-	HOE_Breadcrumb( "spawn %s", pent && pent->v.classname ? STRING( pent->v.classname ) : "?" );
+	HOE_Log( "spawn %s", pent && pent->v.classname ? STRING( pent->v.classname ) : "?" );
 
 	if (pEntity)
 	{
