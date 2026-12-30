@@ -226,6 +226,15 @@ redraw the HUD.
 
 int DLLEXPORT HUD_Redraw( float time, int intermission )
 {
+#ifdef __ANDROID__
+	static bool touchLookApplied = false;
+	if( !touchLookApplied )
+	{
+		touchLookApplied = true;
+		gEngfuncs.Cvar_SetValue( "touch_yaw", 50.0f );
+		gEngfuncs.Cvar_SetValue( "touch_pitch", 50.0f );
+	}
+#endif
 	gHUD.Redraw( time, intermission );
 
 	return 1;
