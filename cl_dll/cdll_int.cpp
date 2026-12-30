@@ -137,6 +137,11 @@ void DLLEXPORT HUD_PlayerMove( struct playermove_s *ppmove, int server )
 
 mobile_engfuncs_t *gMobileEngfuncs = NULL;
 
+#if defined( INTERNAL_VGUI_SUPPORT )
+extern "C" void InitVGUISupportAPI( void *api );
+void *g_pKeepVGUISupport = (void *)InitVGUISupportAPI;
+#endif
+
 int DLLEXPORT HUD_MobilityInterface( mobile_engfuncs_t *gpMobileEngfuncs )
 {
 	if( gpMobileEngfuncs->version != MOBILITY_API_VERSION )
