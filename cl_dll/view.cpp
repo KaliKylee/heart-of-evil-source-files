@@ -494,7 +494,8 @@ void V_CalcNormalRefdef ( struct ref_params_s *pparams )
 	}
 
 
-	V_DriftPitch ( pparams );
+	// pitch auto-centering is disabled: touch look never calls V_StopPitchDrift
+	// V_DriftPitch ( pparams );
 
 	// ent is the player model ( visible when out of body )
 	ent = gEngfuncs.GetLocalPlayer();

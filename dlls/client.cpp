@@ -605,6 +605,7 @@ void ParmsChangeLevel( void )
 //
 void StartFrame( void )
 {
+	g_flWeaponCheat = CVAR_GET_FLOAT( "sv_cheats" );
 	if ( g_pGameRules )
 		g_pGameRules->Think();
 
