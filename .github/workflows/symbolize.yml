@@ -1,6 +1,11 @@
 name: symbolize
 
 on:
+  push:
+    branches:
+      - android
+    paths:
+      - ".symbolize/request.env"
   workflow_dispatch:
     inputs:
       ref:
@@ -22,10 +27,29 @@ jobs:
   symbolize:
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout
+    - name: Checkout request
+      uses: actions/checkout@v4
+
+    - name: Read request
+      id: req
+      run: |
+        if [ -f .symbolize/request.env ] && [ -z "${{ inputs.ref }}" ]; then
+          . .symbolize/request.env
+        else
+          REF="${{ inputs.ref }}"
+          ABI="${{ inputs.abi }}"
+          LIB="${{ inputs.lib }}"
+          ADDRS="${{ inputs.addrs }}"
+        fi
+        echo "ref=$REF" >> "$GITHUB_OUTPUT"
+        echo "abi=$ABI" >> "$GITHUB_OUTPUT"
+        echo "lib=$LIB" >> "$GITHUB_OUTPUT"
+        echo "addrs=$ADDRS" >> "$GITHUB_OUTPUT"
+
+    - name: Checkout code to symbolize
       uses: actions/checkout@v4
       with:
-        ref: ${{ inputs.ref }}
+        ref: ${{ steps.req.outputs.ref }}
         submodules: recursive
 
     - name: Set up JDK 17
@@ -50,9 +74,9 @@ jobs:
 
     - name: Symbolize
       env:
-        ABI: ${{ inputs.abi }}
-        LIBNAME: ${{ inputs.lib }}
-        ADDRS: ${{ inputs.addrs }}
+        ABI: ${{ steps.req.outputs.abi }}
+        LIBNAME: ${{ steps.req.outputs.lib }}
+        ADDRS: ${{ steps.req.outputs.addrs }}
       run: |
         SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
         BIN="$SDK/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin"
