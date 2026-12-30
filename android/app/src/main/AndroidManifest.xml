@@ -23,7 +23,7 @@
 
         <meta-data
             android:name="su.xash.engine.gamedir"
-            android:value="nam" />
+            android:value="Evil" />
 
         <activity
             android:name="su.xash.hoe.MainActivity"

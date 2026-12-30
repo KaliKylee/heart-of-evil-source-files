@@ -114,6 +114,7 @@ set (CLDLL_SOURCES
 	input_mouse.cpp
 	input_xash3d.cpp
 	../public/safe_snprintf.c
+	../dlls/hoe_crash.cpp
 )
 
 if (HAVE_STRLCPY)
@@ -141,6 +142,9 @@ include_directories(../utils/vgui/include)
 
 add_library (${CLDLL_LIBRARY} SHARED ${CLDLL_SOURCES})
 target_link_libraries(${CLDLL_LIBRARY} vcs_info)
+if(ANDROID)
+	target_link_libraries(${CLDLL_LIBRARY} log)
+endif()
 
 if (GOLDSOURCE_SUPPORT)
 	target_link_libraries( ${CLDLL_LIBRARY} ${CMAKE_DL_LIBS} )

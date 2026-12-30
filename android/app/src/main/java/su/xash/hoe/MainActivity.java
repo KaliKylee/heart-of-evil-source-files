@@ -70,7 +70,7 @@ import java.util.zip.ZipException;
 import java.util.zip.ZipFile;
 
 public class MainActivity extends Activity {
-    private static final String GAMEDIR = "nam";
+    private static final String GAMEDIR = "Evil";
     private static final String PREFS_NAME = "heart_of_evil_settings";
     private static final String PREF_GAME_ARGS = "game_arguments";
     private static final String DEFAULT_GAME_ARGS = "-console -log";
@@ -251,10 +251,10 @@ public class MainActivity extends Activity {
 
         if (URL_NAM.length() > 0) {
             items.add(new DownloadItem(
-                    "nam",
+                    "evil",
                     "Heart of Evil " + MOD_VERSION + " (Heart of Evil Files)",
                     "Arquivos necess\u00e1rios para o mod",
-                    URL_NAM, GAMEDIR, "nam.zip"));
+                    URL_NAM, GAMEDIR, "evil.zip"));
         }
 
         downloads = items.toArray(new DownloadItem[0]);

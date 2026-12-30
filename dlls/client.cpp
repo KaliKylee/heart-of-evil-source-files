@@ -30,6 +30,7 @@
 #include "player.h"
 #include "spectator.h"
 #include "client.h"
+#include "hoe_log.h"
 #include "soundent.h"
 #include "gamerules.h"
 #include "customentity.h"
@@ -514,6 +515,7 @@ void ServerDeactivate( void )
 
 void ServerActivate( edict_t *pEdictList, int edictCount, int clientMax )
 {
+	HOE_Log( "ServerActivate map=%s edicts=%d clients=%d", STRING( gpGlobals->mapname ), edictCount, clientMax );
 	int				i;
 	CBaseEntity		*pClass;
 
