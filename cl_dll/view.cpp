@@ -28,6 +28,9 @@ extern "C"
 	float	vecNewViewOrigin[3];
 	int		iHasNewViewOrigin;
 	int		iIsSpectator;
+
+	float	vJumpOrigin[3];
+	float	vJumpAngles[3];
 }
 
 #ifndef M_PI

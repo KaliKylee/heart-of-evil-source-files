@@ -50,10 +50,10 @@
 
 #include "vgui_int.h"
 #include "vgui_TeamFortressViewport.h"
+#include "input_mouse.h"
 #include "vgui_ServerBrowser.h"
 #include "vgui_ScorePanel.h"
 
-extern int g_iVisibleMouse;
 class CCommandMenu;
 int g_iPlayerClass;
 int g_iTeamNumber;
@@ -1667,7 +1667,8 @@ void TeamFortressViewport::UpdateCursorState()
 	// Need cursor if any VGUI window is up
 	if ( m_pCurrentMenu || m_pTeamMenu->isVisible() || m_pServerBrowser->isVisible() )
 	{
-		g_iVisibleMouse = true;
+		CurrentMouseInput()->IN_SetVisibleMouse(true);
+		CurrentMouseInput()->IgnoreNextMouseDelta();
 		App::getInstance()->setCursorOveride( App::getInstance()->getScheme()->getCursor(Scheme::SchemeCursor::scu_arrow) );
 		return;
 	}
@@ -1676,15 +1677,20 @@ void TeamFortressViewport::UpdateCursorState()
 		// commandmenu doesn't have cursor if hud_capturemouse is turned off
 		if ( gHUD.m_pCvarStealMouse->value != 0.0f )
 		{
-			g_iVisibleMouse = true;
+			CurrentMouseInput()->IN_SetVisibleMouse(true);
+			CurrentMouseInput()->IgnoreNextMouseDelta();
 			App::getInstance()->setCursorOveride( App::getInstance()->getScheme()->getCursor(Scheme::SchemeCursor::scu_arrow) );
 			return;
 		}
 	}
 
-	IN_ResetMouse();
-	g_iVisibleMouse = false;
 	App::getInstance()->setCursorOveride( App::getInstance()->getScheme()->getCursor(Scheme::SchemeCursor::scu_none) );
+	CurrentMouseInput()->IN_SetVisibleMouse(false);
+
+	if ( !gEngfuncs.pDemoAPI->IsPlayingback() )
+	{
+		IN_ResetMouse();
+	}
 }
 
 void TeamFortressViewport::UpdateHighlights()
